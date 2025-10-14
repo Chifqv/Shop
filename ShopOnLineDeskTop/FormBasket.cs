@@ -18,21 +18,21 @@ namespace ShopOnLineDeskTop
         {
             InitializeComponent();
             this.basket = basket;
-            foreach (var item in basket.GetAll())
-            {
-                dataGridBasket.Rows.Add(item.ToArray());
-            }
-        }
+            RepaintDataGrid();
+		}
+
+        private void RepaintDataGrid()
+        {
+            dataGridBasket.Rows.Clear();
+			foreach (var item in basket.GetAll())
+			{
+				dataGridBasket.Rows.Add(item.ToArray());
+			}
+		}
 
         private void FormBasket_Load(object sender, EventArgs e)
         {
 
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            Product p = new Product("sdfgdrqae", "ooo", 10);
-            dataGridBasket.Rows.Add(p.ToArray());
         }
 
         private void dataGridBasket_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -42,14 +42,23 @@ namespace ShopOnLineDeskTop
             { 
                 int row = e.RowIndex;
                 int productId = Convert.ToInt32(dataGridBasket.Rows[row].Cells[0].Value);
-                //product
-                //product.Increase()
-            }
-                
-            //if (] is DataGridViewButtonColumn && e.RowIndex >= 0)
-            {
-                MessageBox.Show("");
-            }
-        }
+                if (productId > 0)
+                {
+                    basket.Increase(productId);
+                    RepaintDataGrid();
+                }
+			}
+
+			if (e.ColumnIndex == 5)
+			{
+				int row = e.RowIndex;
+				int productId = Convert.ToInt32(dataGridBasket.Rows[row].Cells[0].Value);
+				if (productId > 0)
+				{
+					basket.Decrease(productId);
+					RepaintDataGrid();
+				}
+			}
+		}
     }
 }
