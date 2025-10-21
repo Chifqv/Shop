@@ -45,5 +45,10 @@ namespace ShopOnLineDeskTop
             FormBasket basketForm = new FormBasket(basket);
             basketForm.ShowDialog();
         }
-    }
+
+		private void comboBoxFilters_SelectedIndexChanged(object sender, EventArgs e)
+		{
+            
+		}
+	}
 }
