@@ -15,7 +15,10 @@ namespace ShopOnLineDeskTop
         Basket basket = new Basket();
         Catalog catalog = new Catalog();
 
-        public FormCatalog()
+        delegate List<Product> FilterFunction();
+        FilterFunction[] filterFunctions;
+
+		public FormCatalog()
         {
             InitializeComponent();
         }
@@ -24,9 +27,10 @@ namespace ShopOnLineDeskTop
         {
             catalog.InitializeConstant();
             List<Product> temp = catalog.GetAll();
-            //foreach (var product in catalog.GetAll())
-            //    listViewCatalog.Items.Add(new ListViewItem(product.ToArray()));
-            for (int i = 0; i < temp.Count; i++)
+			filterFunctions = new FilterFunction[] { catalog.GetAll, catalog.GetLowPrise, catalog.GetPhone};
+			//foreach (var product in catalog.GetAll())
+			//    listViewCatalog.Items.Add(new ListViewItem(product.ToArray()));
+			for (int i = 0; i < temp.Count; i++)
             {
                 listViewCatalog.Items.Add(new ListViewItem(temp[i].ToArray()));
             }
@@ -46,9 +50,27 @@ namespace ShopOnLineDeskTop
             basketForm.ShowDialog();
         }
 
+        void ShowProduct(FilterFunction FilterFunction)
+        {
+            var products = FilterFunction();
+			listViewCatalog.Items.Clear();
+			for (int i = 0; i < products.Count; i++)
+			{
+				listViewCatalog.Items.Add(new ListViewItem(products[i].ToArray()));
+			}
+		}
+
 		private void comboBoxFilters_SelectedIndexChanged(object sender, EventArgs e)
 		{
-            
+            ShowProduct(filterFunctions[comboBoxFilters.SelectedIndex]);
+		}
+
+		private void listViewCatalog_ColumnClick(object sender, ColumnClickEventArgs e)
+		{
+            if(e.Column == 3)
+                ShowProduct(catalog.SortByPrise);
+			if (e.Column == 1)
+				ShowProduct(catalog.SortByName);
 		}
 	}
 }

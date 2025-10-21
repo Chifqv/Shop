@@ -10,6 +10,7 @@ namespace ShopOnLineDeskTop
     {
         List<Product> products = new List<Product>();
         public int Count { get { return products.Count; } }
+        bool desending = false;
 
         public Product this[int ind]
         { 
@@ -28,7 +29,62 @@ namespace ShopOnLineDeskTop
             return new List<Product>(products);
         }
 
-        public Product GetById(int id)
+        public List<Product> GetLowPrise()
+        {
+            List<Product> temp = new List<Product>();
+            foreach (var item in products)
+            {
+                if (item.Price < 10000)
+                {
+                    temp.Add(item);
+                }
+            }
+            return temp;
+        }
+
+		public List<Product> GetPhone()
+		{
+			List<Product> temp = new List<Product>();
+			foreach (var item in products)
+			{
+				if (item.Name.Contains("Телефон"))
+				{
+					temp.Add(item);
+				}
+			}
+			return temp;
+		}
+
+        int comparer(Product a, Product b)
+        {
+            if (desending)
+            {
+				return a.Price.CompareTo(b.Price);
+			}
+            else
+            {
+                return b.Price.CompareTo(a.Price);
+			}
+        }
+
+        public List<Product> SortByPrise()
+        {
+            var temp = new List<Product>(products);
+            temp.Sort(comparer);
+            desending = !desending;
+            return temp;
+        }
+
+		public List<Product> SortByName()
+		{
+			var temp = new List<Product>(products);
+			temp.Sort((a,b) => desending ? a.Name.CompareTo(b.Name): b.Name.CompareTo(a.Name));
+			desending = !desending;
+			return temp;
+		}
+
+
+		public Product GetById(int id)
         {
             foreach (var product in products)
             { 
